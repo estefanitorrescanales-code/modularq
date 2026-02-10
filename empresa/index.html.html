@@ -1,0 +1,1241 @@
+<!doctype html>
+<html lang="es">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Corporación ModularQ</title>
+  <link rel="icon" href="logo-modularq.png.png">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #fff;
+      color: #222;
+      scroll-padding-top: 110px;
+    }
+    
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 15px 40px;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .logo img {
+      height: 50px;
+      width: auto;
+    }
+    
+    .menu {
+      display: flex;
+      gap: 20px;
+    }
+    
+    .menu a {
+      text-decoration: none;
+      color: #1f3c5b;
+      font-weight: 700;
+      font-size: 14px;
+      transition: color 0.3s;
+    }
+    
+    .menu a:hover {
+      color: #ff6a00;
+    }
+    
+    .btn-header {
+      background: #ff6a00;
+      color: #fff;
+      padding: 10px 14px;
+      text-decoration: none;
+      border-radius: 6px;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.3s;
+    }
+
+    .btn-header.whatsapp-btn {
+      background: #25D366;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-header.whatsapp-btn svg {
+      width: 18px;
+      height: 18px;
+      flex: 0 0 18px;
+      fill: currentColor;
+    }
+    
+    .btn-header:hover {
+      background: #e55a00;
+      transform: translateY(-2px);
+    }
+    
+    .btn-header.whatsapp-btn:hover {
+      background: #1EBE5D;
+    }
+    
+    .hero {
+      position: relative;
+      min-height: calc(100vh - 110px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      background: linear-gradient(rgba(0,40,80,.7),rgba(0,40,80,.7)), url('fondo.jpg') center/cover no-repeat;
+      text-align: center;
+    }
+    
+    .hero-content {
+      max-width: 900px;
+      padding: 20px;
+    }
+    
+    .hero h1 {
+      font-size: 44px;
+      margin-bottom: 18px;
+      font-weight: 800;
+    }
+    
+    .hero h1 span {
+      color: #ff6a00;
+    }
+    
+    .hero p {
+      font-size: 16px;
+      margin-bottom: 28px;
+      color: #dbe7f0;
+    }
+    
+    .hero-buttons {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    
+    .hero-buttons a {
+      padding: 12px 24px;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 700;
+      transition: all 0.3s;
+    }
+    
+    .btn-primary {
+      background: #ff6a00;
+      color: #fff;
+    }
+    
+    .btn-primary:hover {
+      background: #e55a00;
+      transform: translateY(-3px);
+    }
+    
+    .btn-secondary {
+      border: 2px solid #fff;
+      color: #fff;
+      background: transparent;
+    }
+    
+    .btn-secondary:hover {
+      background: #fff;
+      color: #062b45;
+    }
+    
+    .servicios {
+      padding: 80px 40px;
+      background: #fff;
+    }
+    
+    .servicios-box {
+      max-width: 1200px;
+      margin: auto;
+    }
+    
+    .servicios-box h2 {
+      text-align: center;
+      margin-bottom: 50px;
+      color: #062b45;
+      font-size: 32px;
+      font-weight: 700;
+    }
+    
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 25px;
+    }
+    
+    .serv-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: all 0.3s;
+      border: 2px solid transparent;
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+    
+    .serv-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+      border-color: #ff6a00;
+    }
+    
+    .serv-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+    }
+    
+    .serv-card-content {
+      padding: 20px;
+    }
+    
+    .serv-card h4 {
+      margin: 0 0 10px;
+      color: #062b45;
+      font-size: 18px;
+      font-weight: 700;
+    }
+    
+    .serv-card p {
+      margin: 0;
+      color: #666;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.6);
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    
+    .modal.show {
+      display: flex;
+    }
+    
+    .modal-content {
+      background: #fff;
+      border-radius: 12px;
+      max-width: 900px;
+      width: 90%;
+      max-height: 85vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+    }
+    
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 25px 30px;
+      border-bottom: 1px solid #eee;
+      background: #062b45;
+      color: #fff;
+      border-radius: 12px 12px 0 0;
+    }
+    
+    .modal-header h2 {
+      margin: 0;
+      font-size: 24px;
+    }
+    
+    .modal-close {
+      background: none;
+      border: none;
+      font-size: 28px;
+      cursor: pointer;
+      color: #fff;
+      transition: transform 0.2s;
+    }
+    
+    .modal-close:hover {
+      transform: rotate(90deg);
+    }
+    
+    .modal-body {
+      padding: 30px;
+    }
+    
+    .modal-projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+    
+    .project-item {
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+      transition: transform 0.3s;
+    }
+    
+    .project-item:hover {
+      transform: translateY(-5px);
+    }
+    
+    .project-item img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      display: block;
+    }
+    
+    .project-info {
+      padding: 15px;
+      background: #f9f9f9;
+    }
+    
+    .project-info h3 {
+      margin: 0 0 8px;
+      color: #062b45;
+      font-size: 16px;
+    }
+    
+    .project-info p {
+      margin: 0;
+      color: #666;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      padding: 20px 30px;
+      border-top: 1px solid #eee;
+      gap: 10px;
+    }
+    
+    .modal-btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.3s;
+    }
+    
+    .modal-btn-primary {
+      background: #ff6a00;
+      color: #fff;
+    }
+    
+    .modal-btn-primary:hover {
+      background: #e55a00;
+    }
+    
+    .modal-btn-secondary {
+      background: #f0f0f0;
+      color: #062b45;
+    }
+    
+    .modal-btn-secondary:hover {
+      background: #e0e0e0;
+    }
+    
+    .social-links {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+    
+    .social-links a {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 30px;
+      color: #fff;
+      font-weight: 700;
+      text-decoration: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 6px 15px rgba(0,0,0,.15);
+      pointer-events: auto;
+      position: relative;
+      z-index: 10;
+    }
+    
+    .social-links a:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 22px rgba(0,0,0,.25);
+    }
+    
+    .social-facebook {
+      background: #1877F2;
+    }
+    
+    .social-instagram {
+      background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
+    }
+    
+    .social-tiktok {
+      background: #000000;
+    }
+    
+    @media (max-width: 1024px) {
+      .header {
+        padding: 12px 20px;
+      }
+
+      .menu {
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .hero h1 {
+        font-size: 34px;
+      }
+    }
+    
+    @media (max-width: 768px) {
+      .header {
+        flex-wrap: wrap;
+        gap: 10px;
+        justify-content: center;
+      }
+
+      .logo img {
+        height: 40px;
+      }
+      
+      .menu {
+        width: 100%;
+        text-align: center;
+        flex-direction: row;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .menu a {
+        font-size: 13px;
+        padding: 6px 8px;
+      }
+
+      .btn-header {
+        width: 100%;
+        max-width: 220px;
+        justify-content: center;
+      }
+      
+      .hero h1 {
+        font-size: 28px;
+      }
+      
+      .servicios {
+        padding: 40px 20px;
+      }
+      
+      .modal-content {
+        width: 95%;
+      }
+      
+      .modal-projects-grid {
+        grid-template-columns: 1fr;
+      }
+      
+      .social-links {
+        flex-direction: column;
+      }
+      
+      .social-links a {
+        width: 100%;
+        max-width: 320px;
+      }
+
+      div[style*="display:grid"][style*="grid-template-columns:1fr 1fr"] {
+        grid-template-columns: 1fr !important;
+      }
+
+      section[style*="padding:80px 40px"] {
+        padding: 40px 20px !important;
+      }
+
+      img[style*="height:400px"] {
+        height: 260px !important;
+      }
+
+      img {
+        max-width: 100%;
+        height: auto;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+  <script src="/_sdk/element_sdk.js" type="text/javascript"></script>
+  <script src="https://cdn.tailwindcss.com" type="text/javascript"></script>
+ </head>
+ <body><!-- HEADER -->
+  <header class="header">
+   <div class="logo"><img src="logo-modularq.png.png" alt="Corporación ModularQ" loading="lazy">
+   </div>
+   <nav class="menu"><a href="#inicio">INICIO</a> <a href="#servicios">SERVICIOS</a> <a href="#proyectos">PROYECTOS</a> <a href="#contacto">CONTACTO</a> <a href="#empleos">EMPLEOS</a>
+   </nav><a class="btn-header whatsapp-btn" href="https://wa.me/50244206630?text=Hola%2C%20te%20escribo%20porque%20vengo%20del%20biolink%20y%20estoy%20interesado%20en%20conocer%20m%C3%A1s" target="_blank"><svg viewBox="0 0 32 32" aria-hidden="true" focusable="false"><path d="M19.11 17.31c-.27-.14-1.59-.78-1.84-.87-.25-.09-.43-.14-.61.14-.18.27-.7.87-.86 1.05-.16.18-.31.2-.58.07-.27-.14-1.13-.41-2.15-1.31-.79-.7-1.32-1.56-1.48-1.83-.16-.27-.02-.42.12-.56.12-.12.27-.31.41-.47.14-.16.18-.27.27-.45.09-.18.05-.34-.02-.47-.07-.14-.61-1.47-.83-2.02-.22-.52-.44-.45-.61-.45-.16 0-.34-.02-.52-.02-.18 0-.47.07-.72.34-.25.27-.94.92-.94 2.24 0 1.32.97 2.6 1.11 2.78.14.18 1.9 2.9 4.61 4.07.64.28 1.14.45 1.53.57.64.2 1.22.17 1.68.1.51-.08 1.59-.65 1.81-1.28.22-.63.22-1.16.16-1.28-.06-.12-.25-.18-.52-.32z"/><path d="M16.02 3.2c-7.06 0-12.8 5.74-12.8 12.8 0 2.26.59 4.47 1.71 6.42L3.2 28.8l6.55-1.72c1.87 1.02 3.98 1.56 6.25 1.56 7.06 0 12.8-5.74 12.8-12.8S23.08 3.2 16.02 3.2zm0 23.04c-2.1 0-4.15-.57-5.93-1.66l-.43-.25-3.9 1.03 1.04-3.8-.28-.44c-1.16-1.83-1.77-3.95-1.77-6.12 0-6.37 5.18-11.55 11.55-11.55 3.09 0 5.99 1.2 8.17 3.39 2.18 2.18 3.38 5.08 3.38 8.17 0 6.37-5.18 11.55-11.55 11.55z"/></svg>WhatsApp</a>
+  </header><!-- HERO SECTION -->
+  <section class="hero" id="inicio">
+   <div class="hero-content">
+    <h1>CONSTRUIMOS SU <span>VISIÓN</span></h1>
+    <p>Soluciones integrales en construcción y remodelación</p>
+    <div class="hero-buttons"><a class="btn-primary" href="#contacto">Solicita tu Cotización</a> <a class="btn-secondary" href="#servicios">Ver Servicios</a>
+    </div>
+   </div>
+  </section><!-- ABOUT SECTION -->
+  <section style="padding:80px 40px;background:#062b45;color:#fff">
+   <div style="max-width:1200px;margin:auto"><small style="color:#ff6a00;font-weight:700;letter-spacing:1px;display:block;margin-bottom:15px">CONÓCENOS</small>
+    <h2 style="font-size:32px;margin-bottom:30px;font-weight:700">Experiencia y compromiso en cada proyecto</h2>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center">
+     <div>
+      <p style="margin-bottom:20px;line-height:1.8;color:#dbe7f0">Somos una empresa dedicada a la construcción y prestación de servicios integrales para proyectos residenciales, comerciales e industriales. Nos enfocamos en brindar soluciones prácticas, funcionales y bien ejecutadas.</p>
+      <p style="margin-bottom:20px;line-height:1.8;color:#dbe7f0">Nuestro equipo está conformado por profesionales y técnicos con amplia experiencia. Cada obra es planificada y supervisada cuidadosamente para garantizar resultados confiables y duraderos.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:30px">
+       <div style="background:rgba(255,106,0,0.1);padding:20px;border-radius:10px;border-left:4px solid #ff6a00">
+        <h4 style="color:#ff6a00;margin-bottom:8px;font-weight:700">Misión</h4>
+        <p style="font-size:13px;color:#dbe7f0;line-height:1.6">Brindar soluciones integrales de construcción garantizando máxima calidad y cumplimiento de tiempos.</p>
+       </div>
+       <div style="background:rgba(255,106,0,0.1);padding:20px;border-radius:10px;border-left:4px solid #ff6a00">
+        <h4 style="color:#ff6a00;margin-bottom:8px;font-weight:700">Visión</h4>
+        <p style="font-size:13px;color:#dbe7f0;line-height:1.6">Consolidarnos como la constructora líder en Guatemala, reconocida por innovación y transparencia.</p>
+       </div>
+      </div>
+     </div><img src="Experiencia y compromiso en cada proyecto.png" alt="Equipo de construcción" loading="lazy" style="border-radius:10px;width:100%;height:400px;object-fit:cover">
+    </div>
+   </div>
+  </section><!-- WHY CHOOSE US -->
+  <section style="padding:80px 40px;background:#f5f5f5">
+   <div style="max-width:1200px;margin:auto">
+    <h2 style="text-align:center;margin-bottom:50px;color:#062b45;font-size:32px;font-weight:700">¿Por qué elegirnos?</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:30px">
+     <div style="background:#fff;padding:30px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.1)">
+      <div style="width:60px;height:60px;background:#ff6a00;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;margin-bottom:15px">
+       👥
+      </div>
+      <h4 style="color:#062b45;margin-bottom:10px;font-weight:700">Personal Calificado</h4>
+      <p style="color:#666;font-size:14px;line-height:1.6">Equipo técnico experto en cada área de especialización con experiencia comprobada.</p>
+     </div>
+     <div style="background:#fff;padding:30px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.1)">
+      <div style="width:60px;height:60px;background:#ff6a00;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;margin-bottom:15px">
+       🏗️
+      </div>
+      <h4 style="color:#062b45;margin-bottom:10px;font-weight:700">Materiales de Calidad</h4>
+      <p style="color:#666;font-size:14px;line-height:1.6">Alianzas con los mejores proveedores para garantizar durabilidad y resistencia.</p>
+     </div>
+     <div style="background:#fff;padding:30px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.1)">
+      <div style="width:60px;height:60px;background:#ff6a00;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;margin-bottom:15px">
+       ⏱️
+      </div>
+      <h4 style="color:#062b45;margin-bottom:10px;font-weight:700">Cumplimiento de Tiempos</h4>
+      <p style="color:#666;font-size:14px;line-height:1.6">Respetamos estrictamente los cronogramas establecidos en cada proyecto.</p>
+     </div>
+     <div style="background:#fff;padding:30px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.1)">
+      <div style="width:60px;height:60px;background:#ff6a00;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;margin-bottom:15px">
+       💼
+      </div>
+      <h4 style="color:#062b45;margin-bottom:10px;font-weight:700">Atención Personalizada</h4>
+      <p style="color:#666;font-size:14px;line-height:1.6">Comunicación constante y asesoramiento durante todo el proyecto.</p>
+     </div>
+     <div style="background:#fff;padding:30px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.1)">
+      <div style="width:60px;height:60px;background:#ff6a00;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;margin-bottom:15px">
+       🔒
+      </div>
+      <h4 style="color:#062b45;margin-bottom:10px;font-weight:700">Seguridad en Obra</h4>
+      <p style="color:#666;font-size:14px;line-height:1.6">Cumplimiento estricto de normativas de seguridad ocupacional.</p>
+     </div>
+     <div style="background:#fff;padding:30px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.1)">
+      <div style="width:60px;height:60px;background:#ff6a00;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:28px;margin-bottom:15px">
+       💰
+      </div>
+      <h4 style="color:#062b45;margin-bottom:10px;font-weight:700">Precios Competitivos</h4>
+      <p style="color:#666;font-size:14px;line-height:1.6">Relación calidad-precio optima sin comprometer la excelencia.</p>
+     </div>
+    </div>
+   </div>
+  </section><!-- SERVICES SECTION -->
+  <section class="servicios" id="servicios">
+   <div class="servicios-box">
+    <h2>Nuestros Servicios</h2>
+    <div class="servicios-grid">
+     <a class="serv-card" href="#servicio-pisos" onclick="openServiceModal('pisos'); return false;"><img src="piso.png" alt="Pisos" loading="lazy">
+      <div class="serv-card-content">
+       <h4>Instalación de Pisos</h4>
+       <p>Cerámicos, porcelanato, vinílico y concreto pulido</p>
+      </div>
+     </a>
+     <a class="serv-card" href="#servicio-azulejos" onclick="openServiceModal('azulejos'); return false;"><img src="Colocando-azulejos-con-llave.png" alt="Azulejos" loading="lazy">
+      <div class="serv-card-content">
+       <h4>Colocación de Azulejos</h4>
+       <p>Cerámica, porcelanato y diseños personalizados</p>
+      </div>
+     </a>
+     <a class="serv-card" href="#servicio-carpinteria" onclick="openServiceModal('carpinteria'); return false;"><img src="Muebles a Medida.png" alt="Carpintería" loading="lazy">
+      <div class="serv-card-content">
+       <h4>Carpintería y Madera</h4>
+       <p>Muebles a medida, puertas y acabados</p>
+      </div>
+     </a>
+     <a class="serv-card" href="#servicio-electrica" onclick="openServiceModal('electrica'); return false;"><img src="Paneles de Control.jpg" alt="Eléctrica" loading="lazy">
+      <div class="serv-card-content">
+       <h4>Instalación Eléctrica</h4>
+       <p>Sistemas residenciales y comerciales</p>
+      </div>
+     </a>
+     <a class="serv-card" href="#servicio-hidraulica" onclick="openServiceModal('hidraulica'); return false;"><img src="Agua Potable.jpg" alt="Hidráulica" loading="lazy">
+      <div class="serv-card-content">
+       <h4>Instalación Hidráulica</h4>
+       <p>Agua potable, sistemas sanitarios y gas</p>
+      </div>
+     </a>
+     <a class="serv-card" href="#servicio-ventanas" onclick="openServiceModal('ventanas'); return false;"><img src="Aluminio.png" alt="Ventanas" loading="lazy">
+      <div class="serv-card-content">
+       <h4>Ventanas</h4>
+       <p>Aluminio, PVC, vidrio y diseños especiales</p>
+      </div>
+     </a>
+     <a class="serv-card" href="#servicio-jardineria" onclick="openServiceModal('jardineria'); return false;"><img src="Diseño de Jardines.jpg" alt="Jardinería" loading="lazy">
+      <div class="serv-card-content">
+       <h4>Jardinería</h4>
+       <p>Diseño, paisajismo y mantenimiento</p>
+      </div>
+     </a>
+     <a class="serv-card" href="#servicio-licencias" onclick="openServiceModal('licencias'); return false;"><img src="Permisos Municipales.jpg" alt="Licencias" loading="lazy">
+      <div class="serv-card-content">
+       <h4>Trámites de Licencias</h4>
+       <p>Permisos municipales y gestión de licencias</p>
+      </div>
+     </a>
+     <a class="serv-card" href="#servicio-seguridad" onclick="openServiceModal('seguridad'); return false;"><img src="EPP Profesional.jpg" alt="Seguridad" loading="lazy">
+      <div class="serv-card-content">
+       <h4>Seguridad Ocupacional</h4>
+       <p>EPP, señalización y supervisión en obra</p>
+      </div>
+     </a>
+     <a class="serv-card" href="#servicio-acero" onclick="openServiceModal('acero'); return false;"><img src="Construcción en Acero Estructuras metálicas, soldadura y armaduras.jpg" alt="Construcción en Acero" loading="lazy">
+      <div class="serv-card-content">
+       <h4>Construcción en Acero</h4>
+       <p>Estructuras metálicas, soldadura y armaduras</p>
+      </div>
+     </a>
+     <a class="serv-card" href="#servicio-bienes-raices" onclick="openServiceModal('bienesRaices'); return false;"><img src="Inversión Inmobiliaria.jpg" alt="Asesoría en Bienes Raíces" loading="lazy">
+      <div class="serv-card-content">
+       <h4>Asesoría en Bienes Raíces</h4>
+       <p>Venta, compra, alquiler, inversión y avalúos</p>
+      </div>
+     </a>
+    </div>
+   </div>
+  </section><!-- SERVICE MODAL -->
+  <noscript>
+   <section style="padding:40px 20px;background:#fff" id="servicios-detalle">
+    <div style="max-width:900px;margin:auto">
+     <h2 style="text-align:center;margin-bottom:24px;color:#062b45;font-size:26px;font-weight:700">Detalle de Servicios</h2>
+     <div id="servicio-pisos" style="background:#f9f9f9;border-radius:12px;padding:20px;margin-bottom:16px">
+      <h3 style="color:#062b45;margin:0 0 10px;font-weight:700">Instalación de Pisos</h3>
+      <ul style="margin:0;padding-left:18px;color:#333;line-height:1.6">
+       <li>Pisos Cerámicos</li>
+       <li>Porcelanato Pulido</li>
+       <li>Concreto Pulido</li>
+       <li>Pisos Vinílicos</li>
+       <li>Acabados Especiales</li>
+       <li>Reparación y Mantenimiento</li>
+      </ul>
+     </div>
+     <div id="servicio-azulejos" style="background:#f9f9f9;border-radius:12px;padding:20px;margin-bottom:16px">
+      <h3 style="color:#062b45;margin:0 0 10px;font-weight:700">Colocación de Azulejos</h3>
+      <ul style="margin:0;padding-left:18px;color:#333;line-height:1.6">
+       <li>Azulejos de Baño</li>
+       <li>Cerámica Artística</li>
+       <li>Revestimientos</li>
+       <li>Mosaicos</li>
+       <li>Detalles Decorativos</li>
+       <li>Mantenimiento</li>
+      </ul>
+     </div>
+     <div id="servicio-carpinteria" style="background:#f9f9f9;border-radius:12px;padding:20px;margin-bottom:16px">
+      <h3 style="color:#062b45;margin:0 0 10px;font-weight:700">Carpintería y Madera</h3>
+      <ul style="margin:0;padding-left:18px;color:#333;line-height:1.6">
+       <li>Muebles a Medida</li>
+       <li>Puertas de Madera</li>
+       <li>Closets y Armarios</li>
+       <li>Pisos de Madera</li>
+       <li>Revestimientos</li>
+       <li>Reparaciones</li>
+      </ul>
+     </div>
+     <div id="servicio-electrica" style="background:#f9f9f9;border-radius:12px;padding:20px;margin-bottom:16px">
+      <h3 style="color:#062b45;margin:0 0 10px;font-weight:700">Instalación Eléctrica</h3>
+      <ul style="margin:0;padding-left:18px;color:#333;line-height:1.6">
+       <li>Residenciales</li>
+       <li>Comerciales</li>
+       <li>Paneles de Control</li>
+       <li>Iluminación LED</li>
+       <li>Seguridad</li>
+       <li>Mantenimiento</li>
+      </ul>
+     </div>
+     <div id="servicio-hidraulica" style="background:#f9f9f9;border-radius:12px;padding:20px;margin-bottom:16px">
+      <h3 style="color:#062b45;margin:0 0 10px;font-weight:700">Instalación Hidráulica</h3>
+      <ul style="margin:0;padding-left:18px;color:#333;line-height:1.6">
+       <li>Agua Potable</li>
+       <li>Sistemas Sanitarios</li>
+       <li>Instalaciones de Gas</li>
+       <li>Bombeo</li>
+       <li>Calefacción</li>
+       <li>Reparaciones</li>
+      </ul>
+     </div>
+     <div id="servicio-ventanas" style="background:#f9f9f9;border-radius:12px;padding:20px;margin-bottom:16px">
+      <h3 style="color:#062b45;margin:0 0 10px;font-weight:700">Ventanas</h3>
+      <ul style="margin:0;padding-left:18px;color:#333;line-height:1.6">
+       <li>Aluminio</li>
+       <li>PVC</li>
+       <li>Vidrios Especiales</li>
+       <li>Puertas de Vidrio</li>
+       <li>Cortinas Metálicas</li>
+       <li>Mantenimiento</li>
+      </ul>
+     </div>
+     <div id="servicio-jardineria" style="background:#f9f9f9;border-radius:12px;padding:20px;margin-bottom:16px">
+      <h3 style="color:#062b45;margin:0 0 10px;font-weight:700">Jardinería</h3>
+      <ul style="margin:0;padding-left:18px;color:#333;line-height:1.6">
+       <li>Diseño de Jardines</li>
+       <li>Áreas Verdes</li>
+       <li>Riego Automatizado</li>
+       <li>Podas y Mantenimiento</li>
+       <li>Obras Decorativas</li>
+       <li>Ornamentales</li>
+      </ul>
+     </div>
+     <div id="servicio-licencias" style="background:#f9f9f9;border-radius:12px;padding:20px;margin-bottom:16px">
+      <h3 style="color:#062b45;margin:0 0 10px;font-weight:700">Trámites de Licencias</h3>
+      <ul style="margin:0;padding-left:18px;color:#333;line-height:1.6">
+       <li>Licencias de Construcción</li>
+       <li>Permisos Municipales</li>
+       <li>Planos y Diseños</li>
+       <li>Inspecciones</li>
+       <li>Certificados</li>
+       <li>Consultoría Legal</li>
+      </ul>
+     </div>
+     <div id="servicio-seguridad" style="background:#f9f9f9;border-radius:12px;padding:20px;margin-bottom:16px">
+      <h3 style="color:#062b45;margin:0 0 10px;font-weight:700">Seguridad Ocupacional</h3>
+      <ul style="margin:0;padding-left:18px;color:#333;line-height:1.6">
+       <li>EPP Profesional</li>
+       <li>Señalización</li>
+       <li>Supervisión</li>
+       <li>Asesoramiento</li>
+       <li>Capacitación</li>
+       <li>Auditorías</li>
+      </ul>
+     </div>
+     <div id="servicio-acero" style="background:#f9f9f9;border-radius:12px;padding:20px;margin-bottom:16px">
+      <h3 style="color:#062b45;margin:0 0 10px;font-weight:700">Construcción en Acero</h3>
+      <ul style="margin:0;padding-left:18px;color:#333;line-height:1.6">
+       <li>Estructuras Metálicas</li>
+       <li>Soldadura Industrial</li>
+       <li>Armaduras</li>
+       <li>Cubiertas Metálicas</li>
+       <li>Vigas y Columnas</li>
+       <li>Mantenimiento</li>
+      </ul>
+     </div>
+     <div id="servicio-bienes-raices" style="background:#f9f9f9;border-radius:12px;padding:20px;margin-bottom:0">
+      <h3 style="color:#062b45;margin:0 0 10px;font-weight:700">Asesoría en Bienes Raíces</h3>
+      <ul style="margin:0;padding-left:18px;color:#333;line-height:1.6">
+       <li>Venta de Propiedades</li>
+       <li>Compra de Propiedades</li>
+       <li>Alquiler Residencial</li>
+       <li>Propiedades Comerciales</li>
+       <li>Inversión Inmobiliaria</li>
+       <li>Avalúos y Valuaciones</li>
+      </ul>
+     </div>
+    </div>
+   </section>
+  </noscript>
+  <div id="serviceModal" class="modal">
+   <div class="modal-content">
+    <div class="modal-header">
+     <h2 id="serviceModalTitle">Servicio</h2><button class="modal-close" onclick="closeServiceModal()">×</button>
+    </div>
+    <div class="modal-body">
+     <div id="serviceProjectsGrid" class="modal-projects-grid"></div>
+    </div>
+    <div class="modal-footer"><button class="modal-btn modal-btn-secondary" onclick="closeServiceModal()">Cerrar</button> <a class="modal-btn modal-btn-primary" href="https://wa.me/50244206630?text=Hola%2C%20te%20escribo%20porque%20vengo%20del%20biolink%20y%20estoy%20interesado%20en%20conocer%20m%C3%A1s" target="_blank" onclick="closeServiceModal()">Cotizar por WhatsApp</a>
+    </div>
+   </div>
+  </div><!-- PROJECTS SECTION -->
+  <section style="padding:80px 40px;background:#fff" id="proyectos">
+   <div style="max-width:1200px;margin:auto">
+    <h2 style="text-align:center;margin-bottom:50px;color:#062b45;font-size:32px;font-weight:700">Proyectos Destacados</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px">
+     <div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.1);transition:all 0.3s;cursor:pointer" onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 8px 25px rgba(0,0,0,0.2)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 15px rgba(0,0,0,0.1)'"><img src="Captura de pantalla 2026-02-09 212450.png" alt="Proyecto" loading="lazy" style="width:100%;height:250px;object-fit:cover;display:block">
+      <div style="padding:20px">
+       <h4 style="color:#062b45;margin-bottom:10px;font-weight:700">Remodelación Comercial</h4>
+       <p style="color:#666;font-size:14px">Renovación completa de oficinas con acabados de lujo en el Centro Histórico.</p>
+      </div>
+     </div>
+     <div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.1);transition:all 0.3s;cursor:pointer" onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 8px 25px rgba(0,0,0,0.2)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 15px rgba(0,0,0,0.1)'"><img src="piso.png" alt="Proyecto" loading="lazy" style="width:100%;height:250px;object-fit:cover;display:block">
+      <div style="padding:20px">
+       <h4 style="color:#062b45;margin-bottom:10px;font-weight:700">Instalación de Pisos</h4>
+       <p style="color:#666;font-size:14px">Colocación de porcelanato pulido en centro comercial de Zona 10.</p>
+      </div>
+     </div>
+     <div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.1);transition:all 0.3s;cursor:pointer" onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 8px 25px rgba(0,0,0,0.2)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 15px rgba(0,0,0,0.1)'"><img src="Closets y Armarios.png" alt="Proyecto" loading="lazy" style="width:100%;height:250px;object-fit:cover;display:block">
+      <div style="padding:20px">
+       <h4 style="color:#062b45;margin-bottom:10px;font-weight:700">Carpintería Premium</h4>
+       <p style="color:#666;font-size:14px">Diseño e instalación de closets empotrados con acabados personalizados.</p>
+      </div>
+     </div>
+     <div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.1);transition:all 0.3s;cursor:pointer" onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 8px 25px rgba(0,0,0,0.2)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 15px rgba(0,0,0,0.1)'"><img src="Iluminación LED.png" alt="Proyecto" loading="lazy" style="width:100%;height:250px;object-fit:cover;display:block">
+      <div style="padding:20px">
+       <h4 style="color:#062b45;margin-bottom:10px;font-weight:700">Instalación Eléctrica</h4>
+       <p style="color:#666;font-size:14px">Sistema eléctrico completo con iluminación LED en edificio corporativo.</p>
+      </div>
+     </div>
+     <div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.1);transition:all 0.3s;cursor:pointer" onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 8px 25px rgba(0,0,0,0.2)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 15px rgba(0,0,0,0.1)'"><img src="Agua Potable.jpg" alt="Proyecto" loading="lazy" style="width:100%;height:250px;object-fit:cover;display:block">
+      <div style="padding:20px">
+       <h4 style="color:#062b45;margin-bottom:10px;font-weight:700">Sistema Hidráulico</h4>
+       <p style="color:#666;font-size:14px">Instalación completa de agua potable y sanitarios en complejo residencial.</p>
+      </div>
+     </div>
+     <div style="border-radius:12px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.1);transition:all 0.3s;cursor:pointer" onmouseover="this.style.transform='translateY(-8px)';this.style.boxShadow='0 8px 25px rgba(0,0,0,0.2)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 4px 15px rgba(0,0,0,0.1)'"><img src="Vidrios Especiales.jpg" alt="Proyecto" loading="lazy" style="width:100%;height:250px;object-fit:cover;display:block">
+      <div style="padding:20px">
+       <h4 style="color:#062b45;margin-bottom:10px;font-weight:700">Ventanas y Vidrio</h4>
+       <p style="color:#666;font-size:14px">Instalación de ventanas de PVC y puertas de vidrio templado.</p>
+      </div>
+     </div>
+    </div>
+   </div>
+  </section><!-- CONTACT SECTION -->
+  <section id="contacto" style="padding:80px 40px;background:linear-gradient(135deg,#062b45 0%,#0a3f5c 100%)">
+   <div style="max-width:1200px;margin:auto">
+    <h2 style="color:#fff;text-align:center;margin-bottom:15px;font-size:32px;font-weight:700">Solicita tu Cotización</h2>
+    <p style="color:#dbe7f0;text-align:center;margin-bottom:50px;max-width:600px;margin-left:auto;margin-right:auto">Contáctanos ahora para que nuestro equipo técnico evalúe tu proyecto y te ofrezca la mejor solución.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start">
+     <div>
+      <h3 style="color:#fff;margin-bottom:30px;font-weight:700">Información de Contacto</h3>
+      <div style="display:flex;gap:15px;margin-bottom:25px">
+       <div style="width:50px;height:50px;background:#ff6a00;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;flex-shrink:0">
+        📞
+       </div>
+       <div>
+        <h4 style="color:#fff;margin-bottom:5px;font-weight:700">Teléfono</h4><a href="tel:+50244206630" style="color:#dbe7f0;text-decoration:none">+502 4420 6630</a>
+       </div>
+      </div>
+      <div style="display:flex;gap:15px;margin-bottom:25px">
+       <div style="width:50px;height:50px;background:#ff6a00;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;flex-shrink:0">
+        💬
+       </div>
+       <div>
+        <h4 style="color:#fff;margin-bottom:5px;font-weight:700">WhatsApp</h4><a href="https://wa.me/50244206630?text=Hola%2C%20te%20escribo%20porque%20vengo%20del%20biolink%20y%20estoy%20interesado%20en%20conocer%20m%C3%A1s" target="_blank" style="color:#dbe7f0;text-decoration:none">Escríbenos por WhatsApp</a>
+       </div>
+      </div>
+      <div style="display:flex;gap:15px;margin-bottom:25px">
+       <div style="width:50px;height:50px;background:#ff6a00;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;flex-shrink:0">
+        📧
+       </div>
+       <div>
+        <h4 style="color:#fff;margin-bottom:5px;font-weight:700">Correo</h4><a href="mailto:proyectos@cmodularq.com" style="color:#dbe7f0;text-decoration:none">proyectos@cmodularq.com</a>
+       </div>
+      </div>
+      <div style="display:flex;gap:15px;margin-bottom:25px">
+       <div style="width:50px;height:50px;background:#ff6a00;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;flex-shrink:0">
+        📍
+       </div>
+       <div>
+        <h4 style="color:#fff;margin-bottom:5px;font-weight:700">Ubicación</h4>
+        <p style="color:#dbe7f0;margin:0">Zona 1, Ciudad de Guatemala, Guatemala</p>
+       </div>
+      </div>
+      <div style="display:flex;gap:15px;margin-bottom:25px">
+       <div style="width:50px;height:50px;background:#ff6a00;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:24px;flex-shrink:0">
+        ⏰
+       </div>
+       <div>
+        <h4 style="color:#fff;margin-bottom:5px;font-weight:700">Horario</h4>
+        <p style="color:#dbe7f0;margin:0">Lunes - Viernes: 8:00 AM - 5:00 PM</p>
+       </div>
+      </div>
+      <h3 style="color:#fff;margin-top:40px;margin-bottom:20px;font-weight:700">Síguenos en Redes</h3>
+      <div class="social-links"><a href="https://www.facebook.com/people/Corporación-Modularq/61584586333638/?sk=map" target="_blank" rel="noopener noreferrer" class="social-facebook">👍 Facebook</a> <a href="https://instagram.com/corporacionmodularq" target="_blank" rel="noopener noreferrer" class="social-instagram">📸 Instagram</a> <a href="https://www.tiktok.com/@corporacin.modular" target="_blank" rel="noopener noreferrer" class="social-tiktok">🎵 TikTok</a>
+      </div>
+     </div>
+     <form id="contactForm" onsubmit="handleFormSubmit(event)" style="background:rgba(255,255,255,0.95);padding:40px;border-radius:12px">
+      <h3 style="color:#062b45;margin-bottom:25px;font-weight:700">Envíanos tu Consulta</h3>
+      <div style="margin-bottom:20px"><input type="text" placeholder="Tu nombre completo" required style="width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:14px">
+      </div>
+      <div style="margin-bottom:20px"><input type="tel" placeholder="Tu teléfono" required style="width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:14px">
+      </div>
+      <div style="margin-bottom:20px"><input type="email" placeholder="Tu correo" required style="width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:14px">
+      </div>
+      <div style="margin-bottom:20px"><select required style="width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:14px;background:#fff"> <option value="">-- Selecciona un servicio --</option> <option>Instalación de Pisos</option> <option>Colocación de Azulejos</option> <option>Carpintería y Madera</option> <option>Instalación Eléctrica</option> <option>Instalación Hidráulica</option> <option>Ventanas</option> <option>Jardinería</option> <option>Trámites de Licencias</option> <option>Seguridad Ocupacional</option> <option>Construcción en Acero</option> <option>Asesoría en Bienes Raíces</option> </select>
+      </div>
+      <div style="margin-bottom:20px"><textarea placeholder="Describe brevemente tu proyecto..." rows="5" required style="width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:14px;resize:vertical"></textarea>
+      </div><button type="submit" style="width:100%;background:#ff6a00;color:#fff;border:none;padding:14px;border-radius:6px;font-weight:700;font-size:16px;cursor:pointer;transition:all 0.3s">Enviar Mensaje</button>
+     </form>
+    </div>
+   </div>
+  </section><!-- JOBS SECTION -->
+  <section style="padding:80px 40px;background:#f5f5f5" id="empleos">
+   <div style="max-width:1200px;margin:auto">
+    <h2 style="color:#062b45;text-align:center;margin-bottom:15px;font-size:32px;font-weight:700">¿Buscas trabajo con nosotros?</h2>
+    <p style="color:#666;text-align:center;margin-bottom:50px;max-width:600px;margin-left:auto;margin-right:auto">Forma parte de nuestro equipo. Envíanos tu currículum y datos de contacto.</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:start">
+     <div>
+      <h3 style="color:#062b45;margin-bottom:30px;font-weight:700">¿Por qué trabajar con nosotros?</h3>
+      <div style="background:#fff;padding:25px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.1);margin-bottom:20px">
+       <h4 style="color:#ff6a00;margin-bottom:10px;font-weight:700">✓ Crecimiento Profesional</h4>
+       <p style="color:#666;font-size:14px;line-height:1.6">Oportunidades de desarrollo y capacitación continua en proyectos variados.</p>
+      </div>
+      <div style="background:#fff;padding:25px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.1);margin-bottom:20px">
+       <h4 style="color:#ff6a00;margin-bottom:10px;font-weight:700">✓ Ambiente Laboral</h4>
+       <p style="color:#666;font-size:14px;line-height:1.6">Equipo profesional, dinámico y comprometido con la excelencia.</p>
+      </div>
+      <div style="background:#fff;padding:25px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.1);margin-bottom:20px">
+       <h4 style="color:#ff6a00;margin-bottom:10px;font-weight:700">✓ Beneficios Competitivos</h4>
+       <p style="color:#666;font-size:14px;line-height:1.6">Salarios competitivos y beneficios acordes a tu experiencia.</p>
+      </div>
+      <div style="background:#fff;padding:25px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.1)">
+       <h4 style="color:#ff6a00;margin-bottom:10px;font-weight:700">✓ Estabilidad Laboral</h4>
+       <p style="color:#666;font-size:14px;line-height:1.6">Empresa consolidada con proyectos a largo plazo.</p>
+      </div>
+     </div>
+     <form id="jobForm" onsubmit="handleJobFormSubmit(event)" style="background:#fff;padding:40px;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,0.1)">
+      <h3 style="color:#062b45;margin-bottom:25px;font-weight:700">Envía tu Candidatura</h3>
+      <div style="margin-bottom:20px"><input type="text" id="jobName" placeholder="Tu nombre completo" required style="width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:14px">
+      </div>
+      <div style="margin-bottom:20px"><input type="tel" id="jobPhone" placeholder="Tu teléfono" required style="width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:14px">
+      </div>
+      <div style="margin-bottom:20px"><input type="email" id="jobEmail" placeholder="Tu correo" required style="width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:14px">
+      </div>
+      <div style="margin-bottom:20px"><select id="jobPosition" required style="width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:14px;background:#fff"> <option value="">-- Selecciona el puesto que te interesa --</option> <option>Maestro de Obra</option> <option>Albañil</option> <option>Electricista</option> <option>Plomero</option> <option>Carpintero</option> <option>Soldador</option> <option>Pintor</option> <option>Topógrafo</option> <option>Inspector de Calidad</option> <option>Otro</option> </select>
+      </div>
+      <div style="margin-bottom:20px"><textarea id="jobExperience" placeholder="Cuéntanos sobre tu experiencia..." rows="4" required style="width:100%;padding:12px;border:1px solid #ddd;border-radius:6px;font-size:14px;resize:vertical"></textarea>
+      </div>
+      <div style="margin-bottom:20px"><label style="display:block;margin-bottom:8px;color:#062b45;font-weight:700;font-size:14px">Adjunta tu CV (PDF, DOC o DOCX)</label> <input type="file" id="cvFile" accept=".pdf,.doc,.docx" required style="width:100%;padding:10px;border:2px dashed #ddd;border-radius:6px;font-size:14px;cursor:pointer"> <small style="color:#666;display:block;margin-top:6px">Tamaño máximo: 10 MB</small>
+      </div><button type="submit" style="width:100%;background:#ff6a00;color:#fff;border:none;padding:14px;border-radius:6px;font-weight:700;font-size:16px;cursor:pointer;transition:all 0.3s">Enviar Candidatura</button>
+      <div id="uploadStatus" style="margin-top:15px;padding:12px;border-radius:6px;display:none;text-align:center;font-size:14px;font-weight:700"></div>
+     </form>
+    </div>
+   </div>
+  </section><!-- FOOTER -->
+  <footer style="background:#062b45;color:#fff;padding:60px 40px;border-top:4px solid #ff6a00">
+   <div style="max-width:1200px;margin:auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:40px;margin-bottom:40px">
+    <div><img src="logo-modularq.png.png" alt="Corporación ModularQ" loading="lazy" style="height:60px;width:auto;object-fit:contain;margin-bottom:15px">
+     <p style="font-size:14px;line-height:1.6;color:#dbe7f0">Soluciones integrales en construcción y remodelación. Calidad, seguridad y compromiso en cada proyecto.</p>
+    </div>
+    <div>
+     <h4 style="margin-bottom:15px;color:#ff6a00;font-weight:700">Enlaces</h4><a href="#inicio" style="display:block;color:#dbe7f0;text-decoration:none;margin-bottom:8px;transition:color 0.3s" onmouseover="this.style.color='#ff6a00'" onmouseout="this.style.color='#dbe7f0'">Inicio</a> <a href="#servicios" style="display:block;color:#dbe7f0;text-decoration:none;margin-bottom:8px;transition:color 0.3s" onmouseover="this.style.color='#ff6a00'" onmouseout="this.style.color='#dbe7f0'">Servicios</a> <a href="#proyectos" style="display:block;color:#dbe7f0;text-decoration:none;margin-bottom:8px;transition:color 0.3s" onmouseover="this.style.color='#ff6a00'" onmouseout="this.style.color='#dbe7f0'">Proyectos</a> <a href="#contacto" style="display:block;color:#dbe7f0;text-decoration:none;transition:color 0.3s" onmouseover="this.style.color='#ff6a00'" onmouseout="this.style.color='#dbe7f0'">Contacto</a>
+    </div>
+    <div>
+     <h4 style="margin-bottom:15px;color:#ff6a00;font-weight:700">Contacto</h4>
+     <p style="font-size:14px;color:#dbe7f0;margin-bottom:8px">📞 +502 4420 6630</p>
+     <p style="font-size:14px;color:#dbe7f0;margin-bottom:8px">📧 proyectos@cmodularq.com</p>
+     <p style="font-size:14px;color:#dbe7f0">📍 Ciudad de Guatemala</p>
+    </div>
+   </div>
+   <div style="text-align:center;border-top:1px solid rgba(255,255,255,0.2);padding-top:20px;font-size:13px;color:#dbe7f0">
+    &copy; 2026 Corporación ModularQ. Todos los derechos reservados.
+   </div>
+  </footer>
+  <script>
+    const servicios = {
+      pisos: {
+        title: 'Instalación de Pisos',
+        projects: [
+          {name: 'Pisos Cerámicos', desc: 'Instalación profesional de pisos cerámicos de alta calidad', img: 'piso.png'},
+          {name: 'Porcelanato Pulido', desc: 'Acabados en porcelanato pulido para espacios modernos', img: 'piegra pulida.jpg'},
+          {name: 'Concreto Pulido', desc: 'Pisos de concreto pulido con diseños personalizados', img: 'pulir.jpg'},
+          {name: 'Pisos Vinílicos', desc: 'Instalación de pisos vinílicos resistentes al agua', img: 'vinilicos.jpg'},
+          {name: 'Acabados Especiales', desc: 'Diseños personalizados en diferentes materiales', img: 'piso.png'},
+          {name: 'Reparación y Mantenimiento', desc: 'Servicio de reparación y mantenimiento de pisos', img: 'Mantenimiento.jpg'}
+        ]
+      },
+      azulejos: {
+        title: 'Colocación de Azulejos',
+        projects: [
+          {name: 'Azulejos de Baño', desc: 'Colocación experta en baños y áreas húmedas', img: 'baño.jpg'},
+          {name: 'Cerámica Artística', desc: 'Instalación de cerámica con diseños artísticos', img: 'Cerámica Artística.jpg'},
+          {name: 'Revestimientos', desc: 'Revestimientos completos de paredes con cerámica', img: 'Revestimientos.jpg'},
+          {name: 'Mosaicos', desc: 'Trabajos en mosaico tradicional y contemporáneo', img: 'Mosaicos.jpg'},
+          {name: 'Detalles Decorativos', desc: 'Detalles decorativos en cerámica importada', img: 'Detalles Decorativos.jpg'},
+          {name: 'Mantenimiento', desc: 'Reparación y mantenimiento de trabajos en azulejos', img: 'Mantenimiento.jpg'}
+        ]
+      },
+      carpinteria: {
+        title: 'Carpintería y Madera',
+        projects: [
+          {name: 'Muebles a Medida', desc: 'Diseño y construcción de muebles personalizados', img: 'Muebles a Medida.png'},
+          {name: 'Puertas de Madera', desc: 'Instalación de puertas de madera maciza', img: 'Puertas de Madera.png'},
+          {name: 'Closets y Armarios', desc: 'Closets empotrados con acabados de lujo', img: 'Closets y Armarios.png'},
+          {name: 'Pisos de Madera', desc: 'Instalación de pisos de madera noble', img: 'Pisos de Madera.png'},
+          {name: 'Revestimientos', desc: 'Revestimientos en madera para paredes', img: 'Revestimientos.png'},
+          {name: 'Reparaciones', desc: 'Reparación y restauración de muebles', img: 'Reparaciones.png'}
+        ]
+      },
+      electrica: {
+        title: 'Instalación Eléctrica',
+        projects: [
+          {name: 'Residenciales', desc: 'Sistemas eléctricos completos para viviendas', img: 'Residenciales electricas.png'},
+          {name: 'Comerciales', desc: 'Instalaciones eléctricas para negocios y oficinas', img: 'Comerciales.jpeg'},
+          {name: 'Paneles de Control', desc: 'Instalación de paneles de control y distribución', img: 'Paneles de Control.jpg'},
+          {name: 'Iluminación LED', desc: 'Sistemas modernos de iluminación LED', img: 'Iluminación LED.png'},
+          {name: 'Seguridad', desc: 'Instalación de sistemas eléctricos de seguridad', img: 'Seguridad.png'},
+          {name: 'Mantenimiento', desc: 'Servicio de mantenimiento preventivo y correctivo', img: 'Mantenimiento servicio de mantenimiento.jpg'}
+        ]
+      },
+      hidraulica: {
+        title: 'Instalación Hidráulica',
+        projects: [
+          {name: 'Agua Potable', desc: 'Instalación de redes de agua potable', img: 'Agua Potable.jpg'},
+          {name: 'Sistemas Sanitarios', desc: 'Sistemas sanitarios modernos y eficientes', img: 'Sistemas Sanitarios.jpg'},
+          {name: 'Instalaciones de Gas', desc: 'Instalación segura de sistemas de gas natural', img: 'Instalaciones de Gas.jpg'},
+          {name: 'Bombeo', desc: 'Diseño e instalación de sistemas de bombeo', img: 'Bombeo.jpg'},
+          {name: 'Calefacción', desc: 'Sistemas de calefacción y agua caliente', img: 'Calefacción.jpg'},
+          {name: 'Reparaciones', desc: 'Reparación y mantenimiento de sistemas', img: 'Reparación y mantenimiento de sistemas.jpg'}
+        ]
+      },
+      ventanas: {
+        title: 'Ventanas',
+        projects: [
+          {name: 'Aluminio', desc: 'Ventanas de aluminio de alta resistencia', img: 'Aluminio.png'},
+          {name: 'PVC', desc: 'Ventanas de PVC aislantes y de bajo mantenimiento', img: 'PVC.jpg'},
+          {name: 'Vidrios Especiales', desc: 'Vidrios templados, laminados y de seguridad', img: 'Vidrios Especiales.jpg'},
+          {name: 'Puertas de Vidrio', desc: 'Instalación de puertas de vidrio corredizas', img: 'Puertas de Vidrio.jpg'},
+          {name: 'Cortinas Metálicas', desc: 'Instalación de cortinas metálicas', img: 'Cortinas Metálicas.png'},
+          {name: 'Mantenimiento', desc: 'Limpieza y mantenimiento de ventanas', img: 'Limpieza y mantenimiento de ventanas.jpg'}
+        ]
+      },
+      jardineria: {
+        title: 'Jardinería',
+        projects: [
+          {name: 'Diseño de Jardines', desc: 'Diseño de jardines y paisajismo personalizado', img: 'Diseño de Jardines.jpg'},
+          {name: 'Áreas Verdes', desc: 'Plantación y desarrollo de áreas verdes', img: 'Áreas Verdes.jpg'},
+          {name: 'Riego Automatizado', desc: 'Instalación de sistemas de riego automatizados', img: 'Riego Automatizado Instalación de sistemas de riego automatizados.jpg'},
+          {name: 'Podas y Mantenimiento', desc: 'Servicio de poda, mantenimiento y cuidado', img: 'Podas y Mantenimiento.jpg'},
+          {name: 'Obras Decorativas', desc: 'Construcción de fuentes y caminerías', img: 'Obras Decorativas.jpg'},
+          {name: 'Ornamentales', desc: 'Instalación de plantas ornamentales', img: 'Ornamentales.jpg'}
+        ]
+      },
+      licencias: {
+        title: 'Trámites de Licencias',
+        projects: [
+          {name: 'Licencias de Construcción', desc: 'Gestión completa de licencias', img: 'Licencias de Construcción.jpg'},
+          {name: 'Permisos Municipales', desc: 'Obtención de permisos ante municipalidades', img: 'Permisos Municipales.jpg'},
+          {name: 'Planos y Diseños', desc: 'Elaboración de planos conforme a reglamentos', img: 'Planos y Diseños.jpg'},
+          {name: 'Inspecciones', desc: 'Coordinación de inspecciones técnicas', img: 'Inspecciones.jpg'},
+          {name: 'Certificados', desc: 'Obtención de certificados de conformidad', img: 'Certificados.jpg'},
+          {name: 'Consultoría Legal', desc: 'Asesoría legal en construcción', img: 'Consultoría Legal.jpg'}
+        ]
+      },
+      seguridad: {
+        title: 'Seguridad Ocupacional',
+        projects: [
+          {name: 'EPP Profesional', desc: 'Suministro de equipo de protección personal', img: 'EPP Profesional.jpg'},
+          {name: 'Señalización', desc: 'Señalización preventiva en obra', img: 'Señalización preventiva en obra.png'},
+          {name: 'Supervisión', desc: 'Supervisión permanente de seguridad', img: 'Supervisión.jpg'},
+          {name: 'Asesoramiento', desc: 'Asesoría en normativas de seguridad', img: 'Asesoramiento.jpg'},
+          {name: 'Capacitación', desc: 'Capacitación en seguridad para personal', img: 'Capacitación.jpg'},
+          {name: 'Auditorías', desc: 'Auditorías de seguridad y cumplimiento', img: 'Auditorías.jpg'}
+        ]
+      },
+      acero: {
+        title: 'Construcción en Acero',
+        projects: [
+          {name: 'Estructuras Metálicas', desc: 'Diseño y construcción de estructuras de acero', img: 'Diseño y construcción de estructuras de acero.jpg'},
+          {name: 'Soldadura Industrial', desc: 'Trabajos de soldadura con certificación', img: 'Soldadura Industrial.jpg'},
+          {name: 'Armaduras', desc: 'Fabricación e instalación de armaduras', img: 'Armaduras.jpg'},
+          {name: 'Cubiertas Metálicas', desc: 'Cubiertas de acero galvanizado y recubrimientos', img: 'Cubiertas de acero galvanizado y recubrimientos.jpg'},
+          {name: 'Vigas y Columnas', desc: 'Vigas metálicas y columnas estructurales', img: 'Vigas y Columnas.jpg'},
+          {name: 'Mantenimiento', desc: 'Mantenimiento, pintura y restauración de acero', img: 'Mantenimiento acero.jpg'}
+        ]
+      },
+      bienesRaices: {
+        title: 'Asesoría en Bienes Raíces',
+        projects: [
+          {name: 'Venta de Propiedades', desc: 'Asesoría completa para vender inmuebles', img: 'Venta de Propiedades.jpg'},
+          {name: 'Compra de Propiedades', desc: 'Guía experta en búsqueda y compra inmobiliaria', img: 'Compra de Propiedades.png'},
+          {name: 'Alquiler Residencial', desc: 'Gestión de propiedades en alquiler', img: 'Alquiler Residencial.jpg'},
+          {name: 'Propiedades Comerciales', desc: 'Oficinas, locales y espacios comerciales', img: 'Propiedades Comerciales.jpg'},
+          {name: 'Inversión Inmobiliaria', desc: 'Asesoría en inversión y rentabilidad', img: 'Inversión Inmobiliaria.jpg'},
+          {name: 'Avalúos y Valuaciones', desc: 'Tasación profesional de inmuebles', img: 'Avalúos y Valuaciones.png'}
+        ]
+      }
+    };
+
+    function openServiceModal(service) {
+      const data = servicios[service];
+      const title = document.getElementById('serviceModalTitle');
+      const grid = document.getElementById('serviceProjectsGrid');
+      
+      title.textContent = data.title;
+      grid.innerHTML = '';
+
+      const uniqueProjects = Array.from(
+        new Map((data.projects || []).map((proj) => [proj.img, proj])).values()
+      );
+
+      uniqueProjects.forEach(proj => {
+        const html = `
+          <div class="project-item">
+            <img src="${encodeURI(proj.img)}" alt="${proj.name}" loading="lazy">
+            <div class="project-info">
+              <h3>${proj.name}</h3>
+              <p>${proj.desc}</p>
+            </div>
+          </div>
+        `;
+        grid.innerHTML += html;
+      });
+      
+      const modal = document.getElementById('serviceModal');
+      modal.classList.add('show');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeServiceModal() {
+      const modal = document.getElementById('serviceModal');
+      modal.classList.remove('show');
+      document.body.style.overflow = 'auto';
+    }
+
+    function handleFormSubmit(e) {
+      e.preventDefault();
+      const msg = encodeURIComponent('Hola, quiero solicitar una cotización.');
+      window.open('https://wa.me/50244206630?text=' + msg, '_blank');
+    }
+
+    function handleJobFormSubmit(e) {
+      e.preventDefault();
+      const nombre = document.getElementById('jobName').value;
+      const telefono = document.getElementById('jobPhone').value;
+      const correo = document.getElementById('jobEmail').value;
+      const puesto = document.getElementById('jobPosition').value;
+      const experiencia = document.getElementById('jobExperience').value;
+      const cvFile = document.getElementById('cvFile').files[0];
+      
+      const statusDiv = document.getElementById('uploadStatus');
+      
+      if (!cvFile) {
+        statusDiv.style.display = 'block';
+        statusDiv.style.background = '#ffebee';
+        statusDiv.style.color = '#c62828';
+        statusDiv.textContent = '❌ Por favor, adjunta tu CV';
+        return;
+      }
+      
+      if (cvFile.size > 10 * 1024 * 1024) {
+        statusDiv.style.display = 'block';
+        statusDiv.style.background = '#ffebee';
+        statusDiv.style.color = '#c62828';
+        statusDiv.textContent = '❌ El archivo es muy grande (máximo 10 MB)';
+        return;
+      }
+      
+      statusDiv.style.display = 'block';
+      statusDiv.style.background = '#e3f2fd';
+      statusDiv.style.color = '#1565c0';
+      statusDiv.textContent = '📤 Enviando tu candidatura...';
+      
+      const reader = new FileReader();
+      reader.onload = function(event) {
+        const base64CV = event.target.result;
+        
+        // Crear el cuerpo del correo con los datos
+        const asunto = `Nueva Candidatura - ${nombre}`;
+        const cuerpo = `CANDIDATURA NUEVA\n\n` +
+          `Nombre: ${nombre}\n` +
+          `Teléfono: ${telefono}\n` +
+          `Correo: ${correo}\n` +
+          `Puesto de Interés: ${puesto}\n\n` +
+          `Experiencia:\n${experiencia}\n\n` +
+          `---\n` +
+          `CV ADJUNTO: ${cvFile.name}`;
+        
+        // Enviar por WhatsApp como alternativa rápida
+        const mensaje = `*NUEVA CANDIDATURA*\n\n` +
+          `👤 Nombre: ${nombre}\n` +
+          `📱 Teléfono: ${telefono}\n` +
+          `📧 Correo: ${correo}\n` +
+          `💼 Puesto: ${puesto}\n` +
+          `📋 Experiencia: ${experiencia}`;
+        
+        const whatsappUrl = `https://wa.me/50244206630?text=${encodeURIComponent(mensaje)}`;
+        
+        // También abre mailto para envío por correo
+        const mailtoLink = `mailto:proyectos@cmodularq.com?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(cuerpo)}`;
+        
+        statusDiv.style.display = 'block';
+        statusDiv.style.background = '#c8e6c9';
+        statusDiv.style.color = '#2e7d32';
+        statusDiv.innerHTML = `
+          ✅ <strong>¡Candidatura enviada!</strong><br>
+          Tus datos han sido registrados. Se abrirán dos opciones:<br>
+          1️⃣ WhatsApp para confirmación rápida<br>
+          2️⃣ Correo para enviar tu CV<br>
+          <small style="display:block;margin-top:8px">El equipo de RR.HH. revisará tu solicitud</small>
+        `;
+        
+        // Abrir WhatsApp primero
+        window.open(whatsappUrl, '_blank');
+        
+        // Luego abrir mailto
+        setTimeout(() => {
+          window.location.href = mailtoLink;
+        }, 500);
+        
+        // Limpiar formulario
+        setTimeout(() => {
+          document.getElementById('jobForm').reset();
+          statusDiv.style.display = 'none';
+        }, 3000);
+      };
+      
+      reader.readAsDataURL(cvFile);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const modal = document.getElementById('serviceModal');
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) {
+          closeServiceModal();
+        }
+      });
+    });
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9cb99b29e7cba681',t:'MTc3MDcwNTUzMi4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
